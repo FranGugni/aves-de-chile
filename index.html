@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+ <meta name="apple-mobile-web-app-capable" content="yes">
+ <meta name="apple-web-app-status-bar-style" content="black-translucent">
+ <meta name="theme-color" content="#237d32">
+
+ <title>Aves de Chile - Francisco</title>
+ <link rel="manifest" href="manifest.webmanifest">
+ <link rel="stylesheet" href="css/styles.css">
+ <link rel="icon" href="icons/icon-192.png" type="image/png">
+</head>
+
+<body>
+
+    <header class="hero">
+        <h1>🐦Aves de Chile 🇨🇱</h1>
+        <h2>Galería visual y catálogo interactivo de aves chilenas</h2>
+
+        <div class="search-container">
+            <label for="search" class="visually-hidden">Buscar ave por nombre:</label>
+            <input id="search" type="search" placeholder="Buscar ave por nombre..." autofocus="true">
+        </div>
+    </header>
+
+    <main id="catalogo"> 
+        <div id="estado-api" class="estado-container" aria-live="polite"></div>
+        <div id="cards" class="bird-grid"></div>
+    </main>
+
+    <footer>
+       <p>© <span id="year"></span> Aves de Chile - Francisco</p>
+     </footer>
+
+    <script src="js/api.js" defer></script>
+    <script src="js/main.js" defer></script>
+
+    <script>
+        if("serviceWorker" in navigator) {
+            window.addEventListener("load", async ()=> {
+                try {
+                    const registro = await navigator.serviceWorker.register("service-worker.js");
+                    console.log("Service Worker registrado con éxito en scope:",registro.scope);
+                } catch(error) {
+                    console.error("Error al registrar el Service Worker:", error);
+                }
+            });
+        }
+    </script>
+</body>
+</html>
