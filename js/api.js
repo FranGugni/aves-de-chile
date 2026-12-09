@@ -1,17 +1,9 @@
-/**
- * api.js — Módulo de Comunicación con la API REST (con Mock Data de 6 aves)
- * Proyecto Aves de Chile (Unidades 3 y 4)
- */
-
 (() => {
   const API_CONFIG = {
     baseURL: "http://localhost:4000/api/v1"
   };
 
-  /**
-   * Colección de datos de respaldo con las 6 aves locales
-   * (Nota: Si tus archivos usan extensión .png, solo cambia .jpg por .png)
-   */
+
   const DATOS_RESPALDO = {
     total: 6,
     data: [
@@ -60,9 +52,7 @@
     ]
   };
 
-  /**
-   * Consulta el listado general de aves desde el endpoint GET /api/v1/aves
-   */
+
   async function obtenerAvesAPI() {
     const endpoint = `${API_CONFIG.baseURL}/aves`;
 
@@ -86,9 +76,7 @@
     }
   }
 
-  /**
-   * Consulta la ficha técnica de un ave específica por su identificador
-   */
+
   async function obtenerAvePorIdAPI(id) {
     if (!id) throw new Error("Se requiere un identificador válido.");
     
